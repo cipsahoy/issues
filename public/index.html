@@ -344,7 +344,7 @@ button.ch.more{border:0;font:inherit;font-size:12px;background:#D2E3EE;color:var
 .fitpg .qbar{flex:none;margin-top:12px;padding:8px 8px 8px 22px}.fitpg .qbar a{height:36px}
 .fitpg .bx{min-height:0;padding:10px 14px;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:flex-end;align-content:flex-end;gap:2px 10px}.fitpg .bx .lt{margin:0;flex:none;align-self:flex-end}.fitpg .bx{flex-wrap:nowrap;min-height:34px;padding:6px 14px 8px;white-space:nowrap}.fitpg .bx span:not(.lt){min-width:0;overflow:hidden;text-overflow:ellipsis}.fitpg .bx b{font-size:22px;flex:none}.fitpg .tree{margin-top:8px}
 }
-@media (max-width:1650px){.nv a{padding:0 11px;font-size:13px}.nv{gap:4px}.tab{padding:0 22px;margin-right:22px}.tab b{font-size:23px}.me span small,.chip .cl{display:none}}
+@media (max-width:1860px){.nv a{padding:0 11px;font-size:13px}.nv{gap:4px}.tab{padding:0 22px;margin-right:22px}.tab b{font-size:23px}.me span small,.chip .cl{display:none}}
 @media (max-width:1320px){.daylist .bpb{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11.5px;line-height:1.5;margin:0 0 3px;vertical-align:baseline}
 .tree.sq{position:relative;display:block;min-height:0;gap:0}.tree.sq .bx{position:absolute;box-sizing:border-box;border:3px solid #fff;background-clip:padding-box;min-height:0;overflow:hidden;padding:7px 8px;border-radius:12px;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;align-content:flex-start;justify-content:flex-start;gap:0;text-align:left}.tree.sq .bx b{line-height:1}.tree.sq .bx span:not(.ltd){font-size:11.5px;line-height:1.2;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}.tree.sq .bx:has(.ltd){padding-bottom:24px}.tree.sq .bx.sm{flex-direction:row;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:0 6px;padding:6px 7px}.tree.sq .bx.sm:has(.ltd){padding-bottom:22px}.tree.sq .bx.sm span:not(.ltd){margin-top:0;flex:1 1 64px;min-width:0}.tree.sq .bx .ltd{right:6px;bottom:6px}
 input[type=date]{position:relative;-webkit-appearance:none;appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2303045E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}input[type=date][readonly]{background-color:#fff}
@@ -483,15 +483,63 @@ body:has(aside.pnl:not(.idle)){overflow:hidden}.app:has(aside.pnl:not(.idle))>.m
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 svg [data-a=rpgo]{cursor:pointer}svg path[data-a=rpgo]:hover,svg rect[data-a=rpgo]:hover{opacity:.78}svg text[data-a=rpgo]:hover{text-decoration:underline}.rpt .rpl{padding:0;font:inherit;text-align:left}
 .asof{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;margin-right:14px;color:var(--tint);white-space:nowrap}.asof small{font-size:11px;font-weight:400;color:var(--tint2)}.asof b{font-size:13px;font-weight:500;color:#fff}.masof{font-size:12px;color:var(--mute);margin-bottom:8px}.masof b{color:var(--ink);font-weight:500}
-@media (max-width:1650px){.asof{flex-direction:row;align-items:center;gap:5px;margin-right:10px}.asof b{font-size:12px}.asof .x1{display:none}}
+@media (max-width:1860px){.asof{flex-direction:row;align-items:center;gap:5px;margin-right:10px}.asof b{font-size:12px}.asof .x1{display:none}}
 .ldn{margin-right:12px}.ldn input{display:none}.ldn .btn{min-height:32px;padding:0 12px;font-size:12px;background:transparent;color:var(--tint);border-color:rgba(202,240,248,.5)}.ldn .btn:hover{background:rgba(255,255,255,.12)}.ldn .x2{display:none}.ldn.m{margin:0}.ldn.m .btn{color:var(--ink);border-color:var(--line2);width:100%}
-@media (max-width:1650px){.ldn .x1{display:none}.ldn .x2{display:inline}.ldn{margin-right:8px}}
+@media (max-width:1860px){.ldn .x1{display:none}.ldn .x2{display:inline}.ldn{margin-right:8px}}
+@media (min-width:1321px) and (max-width:1560px){.nv{gap:2px}.nv a{padding:0 8px;font-size:12.5px;gap:5px}.nv small{padding:0 2px 0 6px}.tab{padding:0 18px;margin-right:18px}.tab b{font-size:21px}.who{gap:6px}.chip{padding:0 10px;font-size:12px}.asof{margin-right:4px}.asof small{display:none}.ldn{margin-right:4px}}
+@media (min-width:1321px) and (max-width:1350px){.me>span{display:none}.me{padding-right:8px!important}}
+/* ===== Dashboard bento: satu grid, area ditata ulang per lebar ===== */
+.dsh{display:flex;flex-direction:column;min-height:0}
+.dsh .ttl{margin-bottom:8px;min-height:0}.dsh .ttl p{white-space:normal}.dsh .ttl>div:first-child{min-width:0}.dsh .ttl .pgtip{margin-left:auto}
+.bento{display:grid;gap:14px;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"k1 k2" "k3 k4" "k5 k5" "tm tm" "rg rg" "bb bb" "at at" "q q"}
+.bento>*{min-width:0;margin:0}
+.bento>.k1{grid-area:k1}.bento>.k2{grid-area:k2}.bento>.k3{grid-area:k3}.bento>.k4{grid-area:k4}.bento>.k5{grid-area:k5}
+.bento>.tm{grid-area:tm}.bento>.dk{grid-area:rg}.bento>.beban{grid-area:bb}.bento>.att2{grid-area:at}.bento>.qbar{grid-area:q;margin-top:0}
+.dsh .cd{height:84px;min-width:0;padding:12px 18px}.dsh .cd b{font-size:30px}.dsh .cd span{font-size:12.5px}
+.dsh .card,.dsh .dk{padding:16px 20px}
+.dsh .tm{display:flex;flex-direction:column}
+.dsh .tm .sub{margin:2px 0 0}
+.dsh .tree{position:relative;display:block;flex:1 1 auto;height:auto;min-height:280px;margin-top:10px;gap:0}
+.dsh .bx{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;align-content:flex-start;justify-content:flex-start;gap:0;min-height:0;min-width:0;border:3px solid #fff;background-clip:padding-box;border-radius:12px;padding:8px 10px;overflow:hidden;text-align:left;white-space:normal}
+.dsh .bx:has(.ltd){padding-right:10px;padding-bottom:26px}
+.dsh .bx b{display:block;font-weight:300;line-height:1}
+.dsh .bx span:not(.ltd){display:block;max-width:100%;margin-top:3px;line-height:1.2;overflow-wrap:normal;word-break:normal}
+.dsh .bx .ltd{right:6px;bottom:6px}
+.dsh .bx.sm{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 6px;padding:6px 8px}
+.dsh .bx.sm:has(.ltd){padding-bottom:24px}
+.dsh .bx.sm span:not(.ltd){margin-top:0;flex:1 1 56px;min-width:0}
+.dsh .rg{gap:10px 14px;flex-wrap:wrap;margin-top:8px!important}.dsh .rg svg{width:96px;height:96px}
+.dsh .att2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.dsh .att2 .ah{grid-column:1/-1;margin:0}
+.dsh .att2 .ib{margin:0;min-height:0;display:flex;flex-direction:column}
+.dsh .att2 .bdgs{flex:none;max-height:84px;overflow:hidden}
+.dsh .att2 .ib:last-child .bdgs{max-height:55px}
+.dsh .beban{overflow:hidden}
+@media (max-width:699px){.dsh .tm>.sub{display:none}.dsh .att2{grid-template-columns:1fr}.dsh .att2 .bdgs{max-height:none;overflow:visible}.dsh .att2 .ib:last-child .bdgs{max-height:none}.dsh .qbar{border-radius:24px}}
+@media (min-width:700px){.bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"k1 k1 k2 k2 k3 k3" "k4 k4 k4 k5 k5 k5" "tm tm tm tm tm tm" "rg rg rg bb bb bb" "at at at at at at" "q q q q q q"}}
+@media (min-width:1000px){.bento{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"k1 k1 k2 k2 k3 k3 k4 k4 k5 k5" "tm tm tm tm tm tm rg rg rg rg" "tm tm tm tm tm tm bb bb bb bb" "at at at at at at at at at at" "q q q q q q q q q q"}}
+@media (min-width:1360px){
+ .bento{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"k1 k2 k3 k4 k5" "tm tm tm rg at" "tm tm tm bb at" "q q q q q";grid-template-rows:auto auto minmax(270px,1fr) auto}
+ .bento>.beban,.bento>.att2{contain:size;overflow:hidden}
+ .dsh .att2{display:flex;flex-direction:column;gap:0}
+ .dsh .att2 .ib{flex:1 1 0;min-height:0;margin-top:8px}.dsh .att2 .ib:last-child{flex:0 0 auto}
+ .dsh .att2 .bdgs{flex:1 1 0;max-height:none}.dsh .att2 .ib:last-child .bdgs{flex:none;max-height:55px}
+}
+@media (min-width:1360px) and (min-height:780px){
+ .app{padding:16px}
+ .shell:has(.dsh){min-height:calc(100vh - 32px);display:flex;flex-direction:column}
+ .shell:has(.dsh)>.mn{flex:1;min-height:0;display:flex;flex-direction:column}
+ .dsh{flex:1}.bento{flex:1}
+}
+@media (min-width:700px) and (max-width:1320px){.top{height:118px;padding-bottom:26px}.lg{margin-top:18px}.tab b{font-size:38px}}
+.dsh .qbar{}
+@media (min-width:700px){.dsh .qbar{flex-direction:row;align-items:center;flex-wrap:wrap;border-radius:999px;padding:8px 8px 8px 22px;gap:10px}.dsh .qbar .qs{display:flex;gap:8px;flex-wrap:wrap}.dsh .qbar a{height:36px;padding:0 16px;font-size:13px;gap:8px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>'use strict';
-const APP_VERSION='rel.20261211.3';
+const APP_VERSION='rel.20261213';
 /* ============ util ============ */
 const pad=n=>String(n).padStart(2,'0');
 const fmtD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -1032,21 +1080,43 @@ function placeTab(){
 }
 function fitAtt(){
  if(S.page!=='ringkasan')return;
- document.querySelectorAll('.att2 .ib').forEach(ib=>{const c=ib.querySelector('.bdgs');ib.style.flex=(FIT()&&c&&c.dataset.k!=='due')?Math.min(6,Math.max(1,c.querySelectorAll('.bdg').length))+' 1 0':''});
  document.querySelectorAll('.att2 .bdgs').forEach(c=>{
   c.querySelectorAll('.more').forEach(m=>m.remove());c.querySelectorAll('.bdg').forEach(b=>b.style.display='');
-  if(!FIT())return;
-  const all=[...c.querySelectorAll('.bdg')];if(c.scrollHeight<=c.clientHeight+1)return;
+  const all=[...c.querySelectorAll('.bdg')];if(!all.length||c.scrollHeight<=c.clientHeight+1)return;
   const m=document.createElement('button');m.className='bdg more';if(c.dataset.k==='due'){m.dataset.a='card';m.dataset.k='week'}else{m.dataset.a='attbp';m.dataset.k=c.dataset.k;m.dataset.bp=''}m.style.setProperty('--bg','#D2E3EE');m.style.setProperty('--fg','#03045E');
   c.appendChild(m);let n=all.length,g=0;
-  while(n>0&&g++<60){all[n-1].style.display='none';n--;m.innerHTML='<span>Lainnya</span><b>+'+(all.length-n)+'</b>';if(c.scrollHeight<=c.clientHeight+1)break}
+  while(n>0&&g++<80){all[n-1].style.display='none';n--;m.innerHTML='<span>Lainnya</span><b>+'+(all.length-n)+'</b>';if(c.scrollHeight<=c.clientHeight+1)break}
  });
 }
 function fitBeban(){
  if(S.page!=='ringkasan')return;const c=$('.card.beban');if(!c)return;
- c.querySelectorAll('.hrow').forEach(r=>r.style.display='flex');
- if(!FIT())return;const rows=[...c.querySelectorAll('.hrow')];let n=rows.length,g=0;
+ const rows=[...c.querySelectorAll('.hrow')];rows.forEach(r=>r.style.display='flex');
+ let n=rows.length,g=0;
  while(n>1&&c.scrollHeight>c.clientHeight+1&&g++<20){rows[--n].style.display='none'}
+}
+function fitTile(b,w,h){
+ const n=b.querySelector('b'),s=b.querySelector('span:not(.ltd)');if(!n||!s)return 0;
+ const m=Math.min(w,h),fs=Math.max(14,Math.min(30,Math.round(m*.26)));
+ const modes=[['',fs,13],['',fs,12],['',Math.min(fs,22),11],['',Math.min(fs,18),10],['sm',18,11],['sm',16,10],['',Math.min(fs,18),10,1],['sm',16,10,1]];
+ for(const [cl,nf,sf,aw] of modes){b.className='bx '+cl;n.style.fontSize=nf+'px';s.style.fontSize=sf+'px';s.style.overflowWrap=aw?'anywhere':'';
+  if(b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1&&s.scrollWidth<=s.clientWidth+1)return 0}
+ return 1;
+}
+function fitTree(){
+ if(S.page!=='ringkasan')return;const t=$('.tree');if(!t)return;
+ const bx=[...t.querySelectorAll('.bx')];if(!bx.length)return;
+ const vals=bx.map(b=>+b.dataset.n),tot=vals.reduce((a,c)=>a+c,0),fl=Math.max(1,Math.round(tot*.07)),W=t.clientWidth;
+ if(W<50)return;
+ const base=Math.round(W<520?W*1.05:W<800?330:280);t.style.minHeight=base+'px';
+ const wts=vals.map(v=>Math.max(v,fl));let H=Math.max(t.clientHeight,base);
+ for(let k=0;k<10;k++){
+  const R=sqTree(wts,W,H);let bad=0;
+  bx.forEach((b,i)=>{const r=R[i];b.style.left=(r[0]/W*100).toFixed(3)+'%';b.style.top=(r[1]/H*100).toFixed(3)+'%';b.style.width=(r[2]/W*100).toFixed(3)+'%';b.style.height=(r[3]/H*100).toFixed(3)+'%'});
+  t.style.height=H+'px';
+  bx.forEach((b,i)=>{bad+=fitTile(b,R[i][2]-6,R[i][3]-6)});
+  if(!bad)break;H=Math.round(H*1.1);
+ }
+ t.style.height='';t.style.minHeight=H+'px';
 }
 function fitCk(){
  if(S.page!=='cek'||!FIT())return;const col=$('.ckr');if(!col)return;const cs=col.querySelectorAll(':scope>.card');if(cs.length<2)return;
@@ -1077,7 +1147,7 @@ function render(){
  document.querySelectorAll('#app input:not([type=checkbox]):not([type=file]),#app textarea').forEach(e=>e.setAttribute('autocomplete','off'));
 
  document.querySelectorAll('#app input[data-clr]').forEach(i=>{const w=document.createElement('span');w.className='clr';w.style.width=i.style.width;i.style.width='100%';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='clx';b.setAttribute('aria-label','Hapus isian');b.innerHTML='<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>';b.hidden=!i.value;w.appendChild(b)});
- introTip();fitCk();fitAtt();fitBeban();fitBp();if(typeof fitTk==='function')fitTk();
+ introTip();fitCk();fitTree();fitAtt();fitBeban();fitBp();if(typeof fitTk==='function')fitTk();
  if(S.pen&&S.pen.msg){toast(S.pen.msg,S.pen.merr?'err':'');S.pen.msg='';S.pen.merr=false}
  if(S.master&&(S.master.ok||S.master.err)){const e=S.master.err;toast(e||S.master.ok,e?'err':'');S.master.ok='';S.master.err=''}
  if(aid){const e=document.getElementById(aid);if(e&&e.type!=='date'){e.focus();try{if(sel!=null)e.setSelectionRange(sel,sel)}catch(x){}}}
@@ -1129,16 +1199,7 @@ PAGES.ringkasan=()=>{
  const bpc=new Map();for(const t of unitsB){const o=bpc.get(t.bp)||{n:0,late:0};o.n++;if(t.end<td)o.late++;bpc.set(t.bp,o)}
  const arr=[...bpc.entries()].sort((a,b)=>b[1].n-a[1].n);
  const mxl=Math.max(1,...arr.map(e=>e[1].n)),TRC=[['#CAF0F8','#03045E'],['#90E0EF','#03045E'],['#0A86BE','#fff'],['#03045E','#fff']];
- const NC=innerWidth<=1320?2:3,cols=Array.from({length:NC},()=>[]),tot=Array(NC).fill(0);
- for(const e of arr){let i=tot.indexOf(Math.min(...tot));cols[i].push(e);tot[i]+=e[1].n}
- const tree=cols.map((cl,i)=>cl.length?`<div class="cl" style="flex:${tot[i]}">${cl.map(([n,o],j)=>`<button class="bx" style="flex:${o.n};background:${TRC[Math.max(0,Math.ceil(4*o.n/mxl)-1)][0]};color:${TRC[Math.max(0,Math.ceil(4*o.n/mxl)-1)][1]}" data-a="openbp" data-bp="${esc(n)}"><b>${o.n}</b><span>${n?esc(n):'(BP belum diisi)'}</span>${o.late?`<span class="ltd" role="img" aria-label="${o.late} terlambat" title="${o.late} terlambat">${o.late}</span>`:''}</button>`).join('')}</div>`:'').join('');
-
- const SQ=innerWidth<=1320;let sqH=0;
- const treeSq=(()=>{if(!SQ||!arr.length)return '';const W=Math.max(240,innerWidth-103),N=arr.length;sqH=Math.round((W<500?W*1.17:430)+Math.max(0,N-6)*18);
-  const totN=arr.reduce((a,e)=>a+e[1].n,0),fl=Math.max(1,Math.round(totN*.07));
-  const R=sqTree(arr.map(e=>Math.max(e[1].n,fl)),W,sqH);
-  return arr.map(([n,o],i)=>{const r=R[i],c=TRC[Math.max(0,Math.ceil(4*o.n/mxl)-1)],fs=Math.max(16,Math.min(30,Math.round(Math.min(r[2],r[3])*.26)));
-   return `<button class="bx${Math.min(r[2],r[3])<95?' sm':''}" style="left:${(r[0]/W*100).toFixed(3)}%;top:${(r[1]/sqH*100).toFixed(3)}%;width:${(r[2]/W*100).toFixed(3)}%;height:${(r[3]/sqH*100).toFixed(3)}%;background:${c[0]};color:${c[1]}" data-a="openbp" data-bp="${esc(n)}"><b style="font-size:${fs}px">${o.n}</b><span>${n?esc(n):'(BP belum diisi)'}</span>${o.late?`<span class="ltd" role="img" aria-label="${o.late} terlambat" title="${o.late} terlambat">${o.late}</span>`:''}</button>`}).join('')})();
+ const tree=arr.map(([n,o])=>{const c=TRC[Math.max(0,Math.ceil(4*o.n/mxl)-1)];return `<button class="bx" data-n="${o.n}" style="background:${c[0]};color:${c[1]}" data-a="openbp" data-bp="${esc(n)}"><b>${o.n}</b><span>${n?esc(n):'(BP belum diisi)'}</span>${o.late?`<span class="ltd" role="img" aria-label="${o.late} terlambat" title="${o.late} terlambat">${o.late}</span>`:''}</button>`}).join('');
  const od=DB.tickets.filter(t=>counted(t)&&!t.done&&!t.cx&&t.end<td).sort((a,b)=>a.end<b.end?1:-1);
  const ny=DB.tickets.filter(t=>counted(t)&&!t.cx&&T(t.type).kpi&&(t.kpiYear===''||t.kpiYear==null));
  const bpBadges=(L,kind)=>{const m=new Map();for(const t of L)m.set(t.bp,(m.get(t.bp)||0)+1);
@@ -1161,26 +1222,23 @@ PAGES.ringkasan=()=>{
  const dm=new Map();for(const t of dueL)dm.set(t.end,(dm.get(t.end)||0)+1);const dmx=Math.max(1,...dm.values());
  const DUEC=[['#CAF0F8','#03045E'],['#90E0EF','#03045E'],['#0A86BE','#fff'],['#03045E','#fff']];
  const dueH=[...dm.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([d,n])=>{const p=DUEC[Math.max(0,Math.ceil(4*n/dmx)-1)];return `<button class="bdg" style="--bg:${p[0]};--fg:${p[1]}" data-a="attdue" data-d="${d}"><span>${dshow(d)}</span><b>${n}</b></button>`}).join('');
- return `<div class="fitpg"><div class="ttl"><div><h1>Dashboard</h1><p class="sub" title="Pekerjaan yang ditandai selesai tidak dihitung. Tiket anak ikut induknya.">Pekerjaan yang kamu tandai selesai tidak dihitung. Satuan hitung: ${DB.types.filter(t=>t.dash).map(t=>esc(t.name)).join(', ')||'belum ada tipe yang dipilih'}. Tiket anak ikut induknya. ${DB.tickets.length?'':'Belum ada data: tambahkan tiket di Issues, atau muat data contoh di Settings.'}</p></div></div>
-<div class="cards">
-<button class="cd r" data-a="card" data-k="late"><b>${c.late}</b><span>Overdue</span></button>
-<button class="cd" data-a="card" data-k="today"><b>${c.today}</b><span>Due Today</span></button>
-<button class="cd" data-a="card" data-k="week"><b>${c.week}</b><span>${w.next?'Due Next Week':'Due This Week'}</span></button>
-<button class="cd" data-a="card" data-k="run"><b>${c.run}</b><span>In Progress</span></button>
-<button class="cd" data-a="card" data-k="soon"><b>${c.soon}</b><span>Upcoming</span></button>
-</div>
-<div class="sumg">
-<div class="sg-l">
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h2>${unitsB.length} pekerjaan belum selesai per business process</h2><span class="inf dn" tabindex="0" role="img" aria-label="Info" data-tip="Kartu Due This Week menghitung Senin sampai Jumat pada minggu berjalan. Pada hari Sabtu dan Minggu, kartu ketiga (Due Next Week) menghitung Senin sampai Jumat minggu depan. Ukuran kotak mengikuti jumlah pekerjaan, warna makin tua makin banyak yang belum selesai.">i</span></div><span class="sub">Ukuran kotak mengikuti jumlah pekerjaan, warna makin tua makin banyak yang belum selesai. Klik untuk membuka Gantt atau Kalender.</span>
-${unitsB.length?`<div class="tree${SQ?' sq':''}"${SQ?` style="height:${sqH}px"`:''}>${SQ?treeSq:tree}</div>`:'<p class="sub">Belum ada pekerjaan yang berjalan.</p>'}</div></div>
-<div class="sg-m">${ringCard}
-<div class="card beban"><div class="bh"><h2>Beban kerja</h2><button class="lnk" data-a="nav" data-p="cek">Workload</button></div>${heat}</div></div>
-<div class="sg-r"><div class="card att2"><div class="ah"><h2>Need Attention</h2><span class="inf dn" tabindex="0" role="img" aria-label="Info" data-tip="Klik badge untuk membuka Issues per business process atau per tanggal.">i</span></div>
+ return `<div class="dsh"><div class="ttl"><div><h1>Dashboard</h1><p class="sub" title="Pekerjaan yang ditandai selesai tidak dihitung. Tiket anak ikut induknya.">Pekerjaan yang kamu tandai selesai tidak dihitung. Satuan hitung: ${DB.types.filter(t=>t.dash).map(t=>esc(t.name)).join(', ')||'belum ada tipe yang dipilih'}. Tiket anak ikut induknya. ${DB.tickets.length?'':'Belum ada data: tambahkan tiket di Issues, atau muat data contoh di Settings.'}</p></div></div>
+<div class="bento">
+<button class="cd k1 r" data-a="card" data-k="late"><b>${c.late}</b><span>Overdue</span></button>
+<button class="cd k2" data-a="card" data-k="today"><b>${c.today}</b><span>Due Today</span></button>
+<button class="cd k3" data-a="card" data-k="week"><b>${c.week}</b><span>${w.next?'Due Next Week':'Due This Week'}</span></button>
+<button class="cd k4" data-a="card" data-k="run"><b>${c.run}</b><span>In Progress</span></button>
+<button class="cd k5" data-a="card" data-k="soon"><b>${c.soon}</b><span>Upcoming</span></button>
+<div class="card tm"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h2>${unitsB.length} pekerjaan belum selesai per business process</h2><span class="inf dn" tabindex="0" role="img" aria-label="Info" data-tip="Kartu Due This Week menghitung Senin sampai Jumat pada minggu berjalan. Pada hari Sabtu dan Minggu, kartu ketiga (Due Next Week) menghitung Senin sampai Jumat minggu depan. Ukuran kotak mengikuti jumlah pekerjaan, warna makin tua makin banyak yang belum selesai.">i</span></div><span class="sub">Ukuran kotak mengikuti jumlah pekerjaan, warna makin tua makin banyak yang belum selesai. Klik untuk membuka Gantt atau Kalender.</span>
+${unitsB.length?`<div class="tree">${tree}</div>`:'<p class="sub">Belum ada pekerjaan yang berjalan.</p>'}</div>
+${ringCard}
+<div class="card beban"><div class="bh"><h2>Beban kerja</h2><button class="lnk" data-a="nav" data-p="cek">Workload</button></div>${heat}</div>
+<div class="card att2"><div class="ah"><h2>Need Attention</h2><span class="inf dn" tabindex="0" role="img" aria-label="Info" data-tip="Klik badge untuk membuka Issues per business process atau per tanggal.">i</span></div>
 <div class="ib"><div class="ih"><b>Overdue</b><span class="lt" style="margin:0">${od.length} tiket</span></div><div class="bdgs" data-k="late">${odH||'<p class="sub">Tidak ada.</p>'}</div></div>
 <div class="ib"><div class="ih"><b>Tahun IKU belum ditentukan</b><span class="tag">${ny.length} tiket</span></div><div class="bdgs" data-k="nokpi">${nyH||'<p class="sub">Tidak ada.</p>'}</div></div>
 ${nb.length?`<div class="ib"><div class="ih"><b>Data belum lengkap (BP atau induk)</b><span class="tag warn">${nb.length} tiket</span></div><div class="bdgs" data-k="nobp">${nbH}</div></div>`:''}
-<div class="ib"><div class="ih"><b>${w.next?'Due Next Week':'Due This Week'}</b><span class="tag">${dueL.length} tiket</span></div><div class="bdgs" data-k="due">${dueH||'<p class="sub">Tidak ada.</p>'}</div></div></div></div></div>
-${qbarHtml(y)}</div>`;
+<div class="ib"><div class="ih"><b>${w.next?'Due Next Week':'Due This Week'}</b><span class="tag">${dueL.length} tiket</span></div><div class="bdgs" data-k="due">${dueH||'<p class="sub">Tidak ada.</p>'}</div></div></div>
+${qbarHtml(y)}</div></div>`;
 };
 ACT.card=a=>{Object.assign(S.tiket,{card:a.dataset.k,q:'',status:'',bp:'',type:'',pic:'',page:1,mode:null,sel:null,nokpi:false,due:''});go('tiket')};
 ACT.attnobp=a=>{Object.assign(S.tiket,{card:'',q:'',status:'',bp:'__inc',type:a.dataset.t||'',pic:'',page:1,mode:null,sel:null,nokpi:false,due:''});go('tiket')};

@@ -74,21 +74,43 @@ function placeTab(){
 }
 function fitAtt(){
  if(S.page!=='ringkasan')return;
- document.querySelectorAll('.att2 .ib').forEach(ib=>{const c=ib.querySelector('.bdgs');ib.style.flex=(FIT()&&c&&c.dataset.k!=='due')?Math.min(6,Math.max(1,c.querySelectorAll('.bdg').length))+' 1 0':''});
  document.querySelectorAll('.att2 .bdgs').forEach(c=>{
   c.querySelectorAll('.more').forEach(m=>m.remove());c.querySelectorAll('.bdg').forEach(b=>b.style.display='');
-  if(!FIT())return;
-  const all=[...c.querySelectorAll('.bdg')];if(c.scrollHeight<=c.clientHeight+1)return;
+  const all=[...c.querySelectorAll('.bdg')];if(!all.length||c.scrollHeight<=c.clientHeight+1)return;
   const m=document.createElement('button');m.className='bdg more';if(c.dataset.k==='due'){m.dataset.a='card';m.dataset.k='week'}else{m.dataset.a='attbp';m.dataset.k=c.dataset.k;m.dataset.bp=''}m.style.setProperty('--bg','#D2E3EE');m.style.setProperty('--fg','#03045E');
   c.appendChild(m);let n=all.length,g=0;
-  while(n>0&&g++<60){all[n-1].style.display='none';n--;m.innerHTML='<span>Lainnya</span><b>+'+(all.length-n)+'</b>';if(c.scrollHeight<=c.clientHeight+1)break}
+  while(n>0&&g++<80){all[n-1].style.display='none';n--;m.innerHTML='<span>Lainnya</span><b>+'+(all.length-n)+'</b>';if(c.scrollHeight<=c.clientHeight+1)break}
  });
 }
 function fitBeban(){
  if(S.page!=='ringkasan')return;const c=$('.card.beban');if(!c)return;
- c.querySelectorAll('.hrow').forEach(r=>r.style.display='flex');
- if(!FIT())return;const rows=[...c.querySelectorAll('.hrow')];let n=rows.length,g=0;
+ const rows=[...c.querySelectorAll('.hrow')];rows.forEach(r=>r.style.display='flex');
+ let n=rows.length,g=0;
  while(n>1&&c.scrollHeight>c.clientHeight+1&&g++<20){rows[--n].style.display='none'}
+}
+function fitTile(b,w,h){
+ const n=b.querySelector('b'),s=b.querySelector('span:not(.ltd)');if(!n||!s)return 0;
+ const m=Math.min(w,h),fs=Math.max(14,Math.min(30,Math.round(m*.26)));
+ const modes=[['',fs,13],['',fs,12],['',Math.min(fs,22),11],['',Math.min(fs,18),10],['sm',18,11],['sm',16,10],['',Math.min(fs,18),10,1],['sm',16,10,1]];
+ for(const [cl,nf,sf,aw] of modes){b.className='bx '+cl;n.style.fontSize=nf+'px';s.style.fontSize=sf+'px';s.style.overflowWrap=aw?'anywhere':'';
+  if(b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1&&s.scrollWidth<=s.clientWidth+1)return 0}
+ return 1;
+}
+function fitTree(){
+ if(S.page!=='ringkasan')return;const t=$('.tree');if(!t)return;
+ const bx=[...t.querySelectorAll('.bx')];if(!bx.length)return;
+ const vals=bx.map(b=>+b.dataset.n),tot=vals.reduce((a,c)=>a+c,0),fl=Math.max(1,Math.round(tot*.07)),W=t.clientWidth;
+ if(W<50)return;
+ const base=Math.round(W<520?W*1.05:W<800?330:280);t.style.minHeight=base+'px';
+ const wts=vals.map(v=>Math.max(v,fl));let H=Math.max(t.clientHeight,base);
+ for(let k=0;k<10;k++){
+  const R=sqTree(wts,W,H);let bad=0;
+  bx.forEach((b,i)=>{const r=R[i];b.style.left=(r[0]/W*100).toFixed(3)+'%';b.style.top=(r[1]/H*100).toFixed(3)+'%';b.style.width=(r[2]/W*100).toFixed(3)+'%';b.style.height=(r[3]/H*100).toFixed(3)+'%'});
+  t.style.height=H+'px';
+  bx.forEach((b,i)=>{bad+=fitTile(b,R[i][2]-6,R[i][3]-6)});
+  if(!bad)break;H=Math.round(H*1.1);
+ }
+ t.style.height='';t.style.minHeight=H+'px';
 }
 function fitCk(){
  if(S.page!=='cek'||!FIT())return;const col=$('.ckr');if(!col)return;const cs=col.querySelectorAll(':scope>.card');if(cs.length<2)return;
@@ -119,7 +141,7 @@ function render(){
  document.querySelectorAll('#app input:not([type=checkbox]):not([type=file]),#app textarea').forEach(e=>e.setAttribute('autocomplete','off'));
 
  document.querySelectorAll('#app input[data-clr]').forEach(i=>{const w=document.createElement('span');w.className='clr';w.style.width=i.style.width;i.style.width='100%';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='clx';b.setAttribute('aria-label','Hapus isian');b.innerHTML='<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>';b.hidden=!i.value;w.appendChild(b)});
- introTip();fitCk();fitAtt();fitBeban();fitBp();if(typeof fitTk==='function')fitTk();
+ introTip();fitCk();fitTree();fitAtt();fitBeban();fitBp();if(typeof fitTk==='function')fitTk();
  if(S.pen&&S.pen.msg){toast(S.pen.msg,S.pen.merr?'err':'');S.pen.msg='';S.pen.merr=false}
  if(S.master&&(S.master.ok||S.master.err)){const e=S.master.err;toast(e||S.master.ok,e?'err':'');S.master.ok='';S.master.err=''}
  if(aid){const e=document.getElementById(aid);if(e&&e.type!=='date'){e.focus();try{if(sel!=null)e.setSelectionRange(sel,sel)}catch(x){}}}
@@ -171,16 +193,7 @@ PAGES.ringkasan=()=>{
  const bpc=new Map();for(const t of unitsB){const o=bpc.get(t.bp)||{n:0,late:0};o.n++;if(t.end<td)o.late++;bpc.set(t.bp,o)}
  const arr=[...bpc.entries()].sort((a,b)=>b[1].n-a[1].n);
  const mxl=Math.max(1,...arr.map(e=>e[1].n)),TRC=[['#CAF0F8','#03045E'],['#90E0EF','#03045E'],['#0A86BE','#fff'],['#03045E','#fff']];
- const NC=innerWidth<=1320?2:3,cols=Array.from({length:NC},()=>[]),tot=Array(NC).fill(0);
- for(const e of arr){let i=tot.indexOf(Math.min(...tot));cols[i].push(e);tot[i]+=e[1].n}
- const tree=cols.map((cl,i)=>cl.length?`<div class="cl" style="flex:${tot[i]}">${cl.map(([n,o],j)=>`<button class="bx" style="flex:${o.n};background:${TRC[Math.max(0,Math.ceil(4*o.n/mxl)-1)][0]};color:${TRC[Math.max(0,Math.ceil(4*o.n/mxl)-1)][1]}" data-a="openbp" data-bp="${esc(n)}"><b>${o.n}</b><span>${n?esc(n):'(BP belum diisi)'}</span>${o.late?`<span class="ltd" role="img" aria-label="${o.late} terlambat" title="${o.late} terlambat">${o.late}</span>`:''}</button>`).join('')}</div>`:'').join('');
-
- const SQ=innerWidth<=1320;let sqH=0;
- const treeSq=(()=>{if(!SQ||!arr.length)return '';const W=Math.max(240,innerWidth-103),N=arr.length;sqH=Math.round((W<500?W*1.17:430)+Math.max(0,N-6)*18);
-  const totN=arr.reduce((a,e)=>a+e[1].n,0),fl=Math.max(1,Math.round(totN*.07));
-  const R=sqTree(arr.map(e=>Math.max(e[1].n,fl)),W,sqH);
-  return arr.map(([n,o],i)=>{const r=R[i],c=TRC[Math.max(0,Math.ceil(4*o.n/mxl)-1)],fs=Math.max(16,Math.min(30,Math.round(Math.min(r[2],r[3])*.26)));
-   return `<button class="bx${Math.min(r[2],r[3])<95?' sm':''}" style="left:${(r[0]/W*100).toFixed(3)}%;top:${(r[1]/sqH*100).toFixed(3)}%;width:${(r[2]/W*100).toFixed(3)}%;height:${(r[3]/sqH*100).toFixed(3)}%;background:${c[0]};color:${c[1]}" data-a="openbp" data-bp="${esc(n)}"><b style="font-size:${fs}px">${o.n}</b><span>${n?esc(n):'(BP belum diisi)'}</span>${o.late?`<span class="ltd" role="img" aria-label="${o.late} terlambat" title="${o.late} terlambat">${o.late}</span>`:''}</button>`}).join('')})();
+ const tree=arr.map(([n,o])=>{const c=TRC[Math.max(0,Math.ceil(4*o.n/mxl)-1)];return `<button class="bx" data-n="${o.n}" style="background:${c[0]};color:${c[1]}" data-a="openbp" data-bp="${esc(n)}"><b>${o.n}</b><span>${n?esc(n):'(BP belum diisi)'}</span>${o.late?`<span class="ltd" role="img" aria-label="${o.late} terlambat" title="${o.late} terlambat">${o.late}</span>`:''}</button>`}).join('');
  const od=DB.tickets.filter(t=>counted(t)&&!t.done&&!t.cx&&t.end<td).sort((a,b)=>a.end<b.end?1:-1);
  const ny=DB.tickets.filter(t=>counted(t)&&!t.cx&&T(t.type).kpi&&(t.kpiYear===''||t.kpiYear==null));
  const bpBadges=(L,kind)=>{const m=new Map();for(const t of L)m.set(t.bp,(m.get(t.bp)||0)+1);
@@ -203,26 +216,23 @@ PAGES.ringkasan=()=>{
  const dm=new Map();for(const t of dueL)dm.set(t.end,(dm.get(t.end)||0)+1);const dmx=Math.max(1,...dm.values());
  const DUEC=[['#CAF0F8','#03045E'],['#90E0EF','#03045E'],['#0A86BE','#fff'],['#03045E','#fff']];
  const dueH=[...dm.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([d,n])=>{const p=DUEC[Math.max(0,Math.ceil(4*n/dmx)-1)];return `<button class="bdg" style="--bg:${p[0]};--fg:${p[1]}" data-a="attdue" data-d="${d}"><span>${dshow(d)}</span><b>${n}</b></button>`}).join('');
- return `<div class="fitpg"><div class="ttl"><div><h1>Dashboard</h1><p class="sub" title="Pekerjaan yang ditandai selesai tidak dihitung. Tiket anak ikut induknya.">Pekerjaan yang kamu tandai selesai tidak dihitung. Satuan hitung: ${DB.types.filter(t=>t.dash).map(t=>esc(t.name)).join(', ')||'belum ada tipe yang dipilih'}. Tiket anak ikut induknya. ${DB.tickets.length?'':'Belum ada data: tambahkan tiket di Issues, atau muat data contoh di Settings.'}</p></div></div>
-<div class="cards">
-<button class="cd r" data-a="card" data-k="late"><b>${c.late}</b><span>Overdue</span></button>
-<button class="cd" data-a="card" data-k="today"><b>${c.today}</b><span>Due Today</span></button>
-<button class="cd" data-a="card" data-k="week"><b>${c.week}</b><span>${w.next?'Due Next Week':'Due This Week'}</span></button>
-<button class="cd" data-a="card" data-k="run"><b>${c.run}</b><span>In Progress</span></button>
-<button class="cd" data-a="card" data-k="soon"><b>${c.soon}</b><span>Upcoming</span></button>
-</div>
-<div class="sumg">
-<div class="sg-l">
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h2>${unitsB.length} pekerjaan belum selesai per business process</h2><span class="inf dn" tabindex="0" role="img" aria-label="Info" data-tip="Kartu Due This Week menghitung Senin sampai Jumat pada minggu berjalan. Pada hari Sabtu dan Minggu, kartu ketiga (Due Next Week) menghitung Senin sampai Jumat minggu depan. Ukuran kotak mengikuti jumlah pekerjaan, warna makin tua makin banyak yang belum selesai.">i</span></div><span class="sub">Ukuran kotak mengikuti jumlah pekerjaan, warna makin tua makin banyak yang belum selesai. Klik untuk membuka Gantt atau Kalender.</span>
-${unitsB.length?`<div class="tree${SQ?' sq':''}"${SQ?` style="height:${sqH}px"`:''}>${SQ?treeSq:tree}</div>`:'<p class="sub">Belum ada pekerjaan yang berjalan.</p>'}</div></div>
-<div class="sg-m">${ringCard}
-<div class="card beban"><div class="bh"><h2>Beban kerja</h2><button class="lnk" data-a="nav" data-p="cek">Workload</button></div>${heat}</div></div>
-<div class="sg-r"><div class="card att2"><div class="ah"><h2>Need Attention</h2><span class="inf dn" tabindex="0" role="img" aria-label="Info" data-tip="Klik badge untuk membuka Issues per business process atau per tanggal.">i</span></div>
+ return `<div class="dsh"><div class="ttl"><div><h1>Dashboard</h1><p class="sub" title="Pekerjaan yang ditandai selesai tidak dihitung. Tiket anak ikut induknya.">Pekerjaan yang kamu tandai selesai tidak dihitung. Satuan hitung: ${DB.types.filter(t=>t.dash).map(t=>esc(t.name)).join(', ')||'belum ada tipe yang dipilih'}. Tiket anak ikut induknya. ${DB.tickets.length?'':'Belum ada data: tambahkan tiket di Issues, atau muat data contoh di Settings.'}</p></div></div>
+<div class="bento">
+<button class="cd k1 r" data-a="card" data-k="late"><b>${c.late}</b><span>Overdue</span></button>
+<button class="cd k2" data-a="card" data-k="today"><b>${c.today}</b><span>Due Today</span></button>
+<button class="cd k3" data-a="card" data-k="week"><b>${c.week}</b><span>${w.next?'Due Next Week':'Due This Week'}</span></button>
+<button class="cd k4" data-a="card" data-k="run"><b>${c.run}</b><span>In Progress</span></button>
+<button class="cd k5" data-a="card" data-k="soon"><b>${c.soon}</b><span>Upcoming</span></button>
+<div class="card tm"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h2>${unitsB.length} pekerjaan belum selesai per business process</h2><span class="inf dn" tabindex="0" role="img" aria-label="Info" data-tip="Kartu Due This Week menghitung Senin sampai Jumat pada minggu berjalan. Pada hari Sabtu dan Minggu, kartu ketiga (Due Next Week) menghitung Senin sampai Jumat minggu depan. Ukuran kotak mengikuti jumlah pekerjaan, warna makin tua makin banyak yang belum selesai.">i</span></div><span class="sub">Ukuran kotak mengikuti jumlah pekerjaan, warna makin tua makin banyak yang belum selesai. Klik untuk membuka Gantt atau Kalender.</span>
+${unitsB.length?`<div class="tree">${tree}</div>`:'<p class="sub">Belum ada pekerjaan yang berjalan.</p>'}</div>
+${ringCard}
+<div class="card beban"><div class="bh"><h2>Beban kerja</h2><button class="lnk" data-a="nav" data-p="cek">Workload</button></div>${heat}</div>
+<div class="card att2"><div class="ah"><h2>Need Attention</h2><span class="inf dn" tabindex="0" role="img" aria-label="Info" data-tip="Klik badge untuk membuka Issues per business process atau per tanggal.">i</span></div>
 <div class="ib"><div class="ih"><b>Overdue</b><span class="lt" style="margin:0">${od.length} tiket</span></div><div class="bdgs" data-k="late">${odH||'<p class="sub">Tidak ada.</p>'}</div></div>
 <div class="ib"><div class="ih"><b>Tahun IKU belum ditentukan</b><span class="tag">${ny.length} tiket</span></div><div class="bdgs" data-k="nokpi">${nyH||'<p class="sub">Tidak ada.</p>'}</div></div>
 ${nb.length?`<div class="ib"><div class="ih"><b>Data belum lengkap (BP atau induk)</b><span class="tag warn">${nb.length} tiket</span></div><div class="bdgs" data-k="nobp">${nbH}</div></div>`:''}
-<div class="ib"><div class="ih"><b>${w.next?'Due Next Week':'Due This Week'}</b><span class="tag">${dueL.length} tiket</span></div><div class="bdgs" data-k="due">${dueH||'<p class="sub">Tidak ada.</p>'}</div></div></div></div></div>
-${qbarHtml(y)}</div>`;
+<div class="ib"><div class="ih"><b>${w.next?'Due Next Week':'Due This Week'}</b><span class="tag">${dueL.length} tiket</span></div><div class="bdgs" data-k="due">${dueH||'<p class="sub">Tidak ada.</p>'}</div></div></div>
+${qbarHtml(y)}</div></div>`;
 };
 ACT.card=a=>{Object.assign(S.tiket,{card:a.dataset.k,q:'',status:'',bp:'',type:'',pic:'',page:1,mode:null,sel:null,nokpi:false,due:''});go('tiket')};
 ACT.attnobp=a=>{Object.assign(S.tiket,{card:'',q:'',status:'',bp:'__inc',type:a.dataset.t||'',pic:'',page:1,mode:null,sel:null,nokpi:false,due:''});go('tiket')};

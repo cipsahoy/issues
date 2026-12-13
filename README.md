@@ -19,7 +19,7 @@ Berdiri sendiri, tidak terhubung ke aplikasi tiket utama. Data dimasukkan manual
 
 ## Menu
 
-- **Dashboard**: ringkasan pekerjaan belum selesai per business process, kartu Overdue, Due Today, Due This Week (Due Next Week saat akhir pekan), In Progress, dan Upcoming, beban kerja, dan panel Need Attention.
+- **Dashboard**: ringkasan pekerjaan belum selesai per business process, kartu Overdue, Due Today, Due This Week (Due Next Week saat akhir pekan), In Progress, dan Upcoming, beban kerja, dan panel Need Attention. Tata letaknya bento dan responsif: lima kartu angka, treemap, capaian unit, beban kerja, Need Attention, dan pita triwulan ditata ulang menurut lebar layar (1 sampai 5 kolom). Di layar lebar dan cukup tinggi semuanya muat satu halaman, selain itu halaman bisa digulir. Tidak ada gulir di dalam kartu: Beban kerja memotong baris sesuai tinggi kartu, Need Attention memakai badge Lainnya, dan huruf treemap menyesuaikan ukuran kotak.
 - **Workload**: beban per personil per hari, dengan kolom Libur, plus **Rekomendasi** PIC untuk pekerjaan baru (lihat bagian Workload).
 - **Issues**: daftar tiket dengan filter, 7 status, tombol Impor, dan diagram rantai tiket.
 - **Import** (Admin): impor CSV dengan pratinjau per baris dan ekspor CSV.
